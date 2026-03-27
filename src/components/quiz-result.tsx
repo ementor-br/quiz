@@ -1,20 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 
 import { useEffect } from "react";
-
-import { FaWhatsapp } from "react-icons/fa6";
 
 import { plans } from "@/lib/data";
 import { debounce } from "@/lib/utils";
 import { LeadSchema } from "@/lib/validation";
 import { PlanKey, ResultData } from "@/lib/types";
 
-import { Button } from "./ui/button";
-import { PricingCard } from "./pricing-card";
-import { ActionButton } from "./action-button";
 import { PersonalityCard } from "./personality-card";
 import { RecomendationCard } from "./recomendation-card";
 import { sendGAEvent } from "@/lib/analytics";
@@ -57,18 +51,6 @@ export const QuizResult = ({ leadData, quizResult }: QuizResultProps) => {
     return () => window.removeEventListener("scroll", scrollTracker);
   }, [leadPlan.title, quizResult.name]);
 
-  const handleActionButtonClick = (buttonType: string) => {
-    sendGAEvent("conversion", "actionButtonClicked", {
-      leadEmail: leadData.email,
-      buttonType,
-    });
-  };
-
-  const handleSupportButtonClick = () => {
-    sendGAEvent("interaction", "supportButtonClicked", {
-      leadEmail: leadData.email,
-    });
-  };
   return (
     <div className="min-h-screen w-full text-lg">
       <section className="w-full py-14 text-background">
